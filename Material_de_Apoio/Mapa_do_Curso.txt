@@ -1,0 +1,48 @@
+IA PARA QUEM ESTÁ COMEÇANDO - MAPA DO CURSO (30 aulas)
+
+
+MÓDULO 1: COMEÇANDO PELO GOOGLE GEMINI
+  Aula 01  O que é IA e o que é o Google Gemini
+  Aula 02  A origem do Gemini: da DeepMind aos dias de hoje
+  Aula 03  Planos do Gemini: qual escolher para o seu trabalho
+  Aula 04  Como pedir à IA e receber o que você precisa
+
+MÓDULO 2: DADOS OFICIAIS COM O ECOSSISTEMA GOOGLE
+  Aula 05  Encontrando os dados no Banco Central: inadimplência, juros e IPCA
+  Aula 06  Gerando o código Python com o Gemini
+  Aula 07  Rodando o código no Google Colab
+  Aula 08  Salvando os resultados no Google Drive
+  Aula 09  Baixando as planilhas em Excel
+
+MÓDULO 3: EXCEL COM COPILOT
+  Aula 10  Tratando a planilha com o Copilot
+  Aula 11  Organizando as três séries em uma base única
+  Aula 12  Gráficos com o Copilot
+  Aula 13  Copilot no Excel: do pedido em texto à planilha pronta
+
+MÓDULO 4: POWER QUERY E ATUALIZAÇÃO AUTOMÁTICA
+  Aula 14  Power Query sem medo: limpe uma planilha bagunçada
+  Aula 15  Do arquivo bruto à tabela pronta com IA
+  Aula 16  Juntar planilhas e descobrir o que os números escondem
+  Aula 17  Junte arquivos de uma pasta e atualize com um clique
+  Aula 18  Deixe a IA fazer as tarefas repetitivas por você
+
+MÓDULO 5: CLAUDE PARA RELATÓRIOS E DOCUMENTOS
+  Aula 19  Relatórios profissionais com o Claude
+  Aula 20  Documentos, pareceres e laudos com IA, sem riscos
+  Aula 21  Um assistente que conhece o seu trabalho: Projetos no Claude
+
+MÓDULO 6: CONTEÚDO COM IA: SLIDES, ÁUDIO E SITES
+  Aula 22  Apresentações completas no Gamma
+  Aula 23  Podcasts e áudios com o ElevenLabs
+  Aula 24  Seu site e portfólio no Lovable
+
+MÓDULO 7: PESQUISA AVANÇADA E IA NO DIA A DIA
+  Aula 25  Pesquisar com IA sem cair em informação falsa
+  Aula 26  Pesquisa avançada com Perplexity e DeepSeek
+  Aula 27  Análise de dados simples no ChatGPT
+  Aula 28  Imagens para o trabalho com o Gemini
+  Aula 29  Caixa de entrada sob controle com o Gemini
+
+MÓDULO 8: PROJETO FINAL
+  Aula 30  Projeto final: do e-mail ao portfólio publicado
