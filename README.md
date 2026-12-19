@@ -1,206 +1,316 @@
-# IA para quem está começando
+@echo off
+chcp 65001 >nul
+setlocal
+title Criar pastas - IA para quem esta comecando
 
-Curso prático de inteligência artificial para profissionais de escritório de qualquer área. Em 30 aulas, você vai do primeiro prompt a um projeto completo, com **dados oficiais do Banco Central**, **Google Gemini**, **Google Colab**, **Excel com Copilot**, **Power Query**, **Claude** e outras ferramentas de IA, sempre com segurança e conferência.
+set "RAIZ=%~dp0IA_Para_Quem_Esta_Comecando"
+echo Criando a estrutura do curso em:
+echo %RAIZ%
+echo.
 
-> **A IA sugere. Você confere e assina.**
+REM Aula 01 - O que e IA e o que e o Google Gemini
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_01_O_que_e_IA_e_o_que_e_o_Google_Gemini\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_01_O_que_e_IA_e_o_que_e_o_Google_Gemini\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_01_O_que_e_IA_e_o_que_e_o_Google_Gemini\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_01_O_que_e_IA_e_o_que_e_o_Google_Gemini\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_01_O_que_e_IA_e_o_que_e_o_Google_Gemini\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_01_O_que_e_IA_e_o_que_e_o_Google_Gemini\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_01_O_que_e_IA_e_o_que_e_o_Google_Gemini\07_Video_Final" 2>nul
+echo   Aula 01 criada
 
----
+REM Aula 02 - A origem do Gemini da DeepMind aos dias de hoje
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_02_A_origem_do_Gemini_da_DeepMind_aos_dias_de_hoje\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_02_A_origem_do_Gemini_da_DeepMind_aos_dias_de_hoje\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_02_A_origem_do_Gemini_da_DeepMind_aos_dias_de_hoje\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_02_A_origem_do_Gemini_da_DeepMind_aos_dias_de_hoje\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_02_A_origem_do_Gemini_da_DeepMind_aos_dias_de_hoje\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_02_A_origem_do_Gemini_da_DeepMind_aos_dias_de_hoje\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_02_A_origem_do_Gemini_da_DeepMind_aos_dias_de_hoje\07_Video_Final" 2>nul
+echo   Aula 02 criada
 
-## Para quem é
+REM Aula 03 - Planos do Gemini qual escolher para o seu trabalho
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_03_Planos_do_Gemini_qual_escolher_para_o_seu_trabalho\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_03_Planos_do_Gemini_qual_escolher_para_o_seu_trabalho\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_03_Planos_do_Gemini_qual_escolher_para_o_seu_trabalho\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_03_Planos_do_Gemini_qual_escolher_para_o_seu_trabalho\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_03_Planos_do_Gemini_qual_escolher_para_o_seu_trabalho\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_03_Planos_do_Gemini_qual_escolher_para_o_seu_trabalho\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_03_Planos_do_Gemini_qual_escolher_para_o_seu_trabalho\07_Video_Final" 2>nul
+echo   Aula 03 criada
 
-- Profissionais de áreas como administração, finanças, RH, saúde, jurídico, educação e indústria
-- Quem nunca programou e quer usar IA no trabalho com método
-- Quem já usa IA, mas quer resultados confiáveis, conferidos e reproduzíveis
+REM Aula 04 - Como pedir a IA e receber o que voce precisa
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_04_Como_pedir_a_IA_e_receber_o_que_voce_precisa\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_04_Como_pedir_a_IA_e_receber_o_que_voce_precisa\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_04_Como_pedir_a_IA_e_receber_o_que_voce_precisa\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_04_Como_pedir_a_IA_e_receber_o_que_voce_precisa\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_04_Como_pedir_a_IA_e_receber_o_que_voce_precisa\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_04_Como_pedir_a_IA_e_receber_o_que_voce_precisa\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_01_Comecando_pelo_Google_Gemini\Aula_04_Como_pedir_a_IA_e_receber_o_que_voce_precisa\07_Video_Final" 2>nul
+echo   Aula 04 criada
 
-Não é preciso saber programar: o código é gerado com o Gemini, e você aprende a ler e conferir cada etapa.
+REM Aula 05 - Encontrando os dados no Banco Central inadimplencia juros e IPCA
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_05_Encontrando_os_dados_no_Banco_Central_inadimplencia_juros_e_IPCA\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_05_Encontrando_os_dados_no_Banco_Central_inadimplencia_juros_e_IPCA\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_05_Encontrando_os_dados_no_Banco_Central_inadimplencia_juros_e_IPCA\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_05_Encontrando_os_dados_no_Banco_Central_inadimplencia_juros_e_IPCA\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_05_Encontrando_os_dados_no_Banco_Central_inadimplencia_juros_e_IPCA\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_05_Encontrando_os_dados_no_Banco_Central_inadimplencia_juros_e_IPCA\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_05_Encontrando_os_dados_no_Banco_Central_inadimplencia_juros_e_IPCA\07_Video_Final" 2>nul
+echo   Aula 05 criada
 
----
+REM Aula 06 - Gerando o codigo Python com o Gemini
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_06_Gerando_o_codigo_Python_com_o_Gemini\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_06_Gerando_o_codigo_Python_com_o_Gemini\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_06_Gerando_o_codigo_Python_com_o_Gemini\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_06_Gerando_o_codigo_Python_com_o_Gemini\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_06_Gerando_o_codigo_Python_com_o_Gemini\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_06_Gerando_o_codigo_Python_com_o_Gemini\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_06_Gerando_o_codigo_Python_com_o_Gemini\07_Video_Final" 2>nul
+echo   Aula 06 criada
 
-## O que você vai aprender
+REM Aula 07 - Rodando o codigo no Google Colab
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_07_Rodando_o_codigo_no_Google_Colab\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_07_Rodando_o_codigo_no_Google_Colab\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_07_Rodando_o_codigo_no_Google_Colab\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_07_Rodando_o_codigo_no_Google_Colab\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_07_Rodando_o_codigo_no_Google_Colab\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_07_Rodando_o_codigo_no_Google_Colab\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_07_Rodando_o_codigo_no_Google_Colab\07_Video_Final" 2>nul
+echo   Aula 07 criada
 
-- Entender o que é IA, modelo, LLM e prompt, e como o Google Gemini se encaixa nisso
-- Escrever prompts claros, com papel, contexto, tarefa, formato e limites
-- Encontrar dados oficiais no Banco Central e baixá-los com Python, sem instalar nada
-- Salvar e organizar os arquivos no Google Drive e levar os dados para o Excel
-- Tratar, organizar e criar gráficos com o Copilot
-- Automatizar a limpeza e a atualização de dados com o Power Query
-- Produzir relatórios, documentos, apresentações, áudios e sites com IA
-- Pesquisar com fontes e evitar informação falsa
-- Proteger dados pessoais e sigilosos (LGPD) em todas as etapas
+REM Aula 08 - Salvando os resultados no Google Drive
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_08_Salvando_os_resultados_no_Google_Drive\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_08_Salvando_os_resultados_no_Google_Drive\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_08_Salvando_os_resultados_no_Google_Drive\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_08_Salvando_os_resultados_no_Google_Drive\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_08_Salvando_os_resultados_no_Google_Drive\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_08_Salvando_os_resultados_no_Google_Drive\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_08_Salvando_os_resultados_no_Google_Drive\07_Video_Final" 2>nul
+echo   Aula 08 criada
 
----
+REM Aula 09 - Baixando as planilhas em Excel
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_09_Baixando_as_planilhas_em_Excel\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_09_Baixando_as_planilhas_em_Excel\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_09_Baixando_as_planilhas_em_Excel\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_09_Baixando_as_planilhas_em_Excel\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_09_Baixando_as_planilhas_em_Excel\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_09_Baixando_as_planilhas_em_Excel\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_02_Dados_oficiais_com_o_ecossistema_Google\Aula_09_Baixando_as_planilhas_em_Excel\07_Video_Final" 2>nul
+echo   Aula 09 criada
 
-## Estudo de caso do curso
+REM Aula 10 - Tratando a planilha com o Copilot
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_10_Tratando_a_planilha_com_o_Copilot\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_10_Tratando_a_planilha_com_o_Copilot\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_10_Tratando_a_planilha_com_o_Copilot\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_10_Tratando_a_planilha_com_o_Copilot\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_10_Tratando_a_planilha_com_o_Copilot\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_10_Tratando_a_planilha_com_o_Copilot\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_10_Tratando_a_planilha_com_o_Copilot\07_Video_Final" 2>nul
+echo   Aula 10 criada
 
-Ao longo dos módulos 2 e 3, a turma trabalha com uma pergunta real:
+REM Aula 11 - Organizando as tres series em uma base unica
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_11_Organizando_as_tres_series_em_uma_base_unica\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_11_Organizando_as_tres_series_em_uma_base_unica\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_11_Organizando_as_tres_series_em_uma_base_unica\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_11_Organizando_as_tres_series_em_uma_base_unica\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_11_Organizando_as_tres_series_em_uma_base_unica\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_11_Organizando_as_tres_series_em_uma_base_unica\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_11_Organizando_as_tres_series_em_uma_base_unica\07_Video_Final" 2>nul
+echo   Aula 11 criada
 
-**Quando os juros e a inflação sobem, a inadimplência das famílias acompanha?**
+REM Aula 12 - Graficos com o Copilot
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_12_Graficos_com_o_Copilot\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_12_Graficos_com_o_Copilot\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_12_Graficos_com_o_Copilot\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_12_Graficos_com_o_Copilot\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_12_Graficos_com_o_Copilot\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_12_Graficos_com_o_Copilot\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_12_Graficos_com_o_Copilot\07_Video_Final" 2>nul
+echo   Aula 12 criada
 
-| Série | Código SGS | Unidade | Periodicidade |
-|---|---|---|---|
-| Inadimplência da carteira de crédito, pessoas físicas, total | 21084 | % da carteira | Mensal |
-| Taxa média de juros das operações de crédito, pessoas físicas, total | 20716 | % ao ano | Mensal |
-| IPCA, variação mensal | 433 | % ao mês | Mensal |
+REM Aula 13 - Copilot no Excel do pedido em texto a planilha pronta
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_13_Copilot_no_Excel_do_pedido_em_texto_a_planilha_pronta\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_13_Copilot_no_Excel_do_pedido_em_texto_a_planilha_pronta\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_13_Copilot_no_Excel_do_pedido_em_texto_a_planilha_pronta\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_13_Copilot_no_Excel_do_pedido_em_texto_a_planilha_pronta\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_13_Copilot_no_Excel_do_pedido_em_texto_a_planilha_pronta\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_13_Copilot_no_Excel_do_pedido_em_texto_a_planilha_pronta\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_03_Excel_com_Copilot\Aula_13_Copilot_no_Excel_do_pedido_em_texto_a_planilha_pronta\07_Video_Final" 2>nul
+echo   Aula 13 criada
 
-Fonte: Banco Central do Brasil, Sistema Gerenciador de Séries Temporais (SGS).
+REM Aula 14 - Power Query sem medo limpe uma planilha baguncada
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_14_Power_Query_sem_medo_limpe_uma_planilha_baguncada\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_14_Power_Query_sem_medo_limpe_uma_planilha_baguncada\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_14_Power_Query_sem_medo_limpe_uma_planilha_baguncada\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_14_Power_Query_sem_medo_limpe_uma_planilha_baguncada\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_14_Power_Query_sem_medo_limpe_uma_planilha_baguncada\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_14_Power_Query_sem_medo_limpe_uma_planilha_baguncada\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_14_Power_Query_sem_medo_limpe_uma_planilha_baguncada\07_Video_Final" 2>nul
+echo   Aula 14 criada
 
----
+REM Aula 15 - Do arquivo bruto a tabela pronta com IA
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_15_Do_arquivo_bruto_a_tabela_pronta_com_IA\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_15_Do_arquivo_bruto_a_tabela_pronta_com_IA\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_15_Do_arquivo_bruto_a_tabela_pronta_com_IA\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_15_Do_arquivo_bruto_a_tabela_pronta_com_IA\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_15_Do_arquivo_bruto_a_tabela_pronta_com_IA\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_15_Do_arquivo_bruto_a_tabela_pronta_com_IA\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_15_Do_arquivo_bruto_a_tabela_pronta_com_IA\07_Video_Final" 2>nul
+echo   Aula 15 criada
 
-## Conteúdo do curso
+REM Aula 16 - Juntar planilhas e descobrir o que os numeros escondem
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_16_Juntar_planilhas_e_descobrir_o_que_os_numeros_escondem\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_16_Juntar_planilhas_e_descobrir_o_que_os_numeros_escondem\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_16_Juntar_planilhas_e_descobrir_o_que_os_numeros_escondem\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_16_Juntar_planilhas_e_descobrir_o_que_os_numeros_escondem\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_16_Juntar_planilhas_e_descobrir_o_que_os_numeros_escondem\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_16_Juntar_planilhas_e_descobrir_o_que_os_numeros_escondem\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_16_Juntar_planilhas_e_descobrir_o_que_os_numeros_escondem\07_Video_Final" 2>nul
+echo   Aula 16 criada
 
-### Módulo 1 · Começando pelo Google Gemini
-| Aula | Título |
-|---|---|
-| 01 | O que é IA e o que é o Google Gemini |
-| 02 | A origem do Gemini: da DeepMind aos dias de hoje |
-| 03 | Planos do Gemini: qual escolher para o seu trabalho |
-| 04 | Como pedir à IA e receber o que você precisa |
+REM Aula 17 - Junte arquivos de uma pasta e atualize com um clique
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_17_Junte_arquivos_de_uma_pasta_e_atualize_com_um_clique\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_17_Junte_arquivos_de_uma_pasta_e_atualize_com_um_clique\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_17_Junte_arquivos_de_uma_pasta_e_atualize_com_um_clique\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_17_Junte_arquivos_de_uma_pasta_e_atualize_com_um_clique\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_17_Junte_arquivos_de_uma_pasta_e_atualize_com_um_clique\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_17_Junte_arquivos_de_uma_pasta_e_atualize_com_um_clique\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_17_Junte_arquivos_de_uma_pasta_e_atualize_com_um_clique\07_Video_Final" 2>nul
+echo   Aula 17 criada
 
-### Módulo 2 · Dados oficiais com o ecossistema Google
-| Aula | Título |
-|---|---|
-| 05 | Encontrando os dados no Banco Central: inadimplência, juros e IPCA |
-| 06 | Gerando o código Python com o Gemini |
-| 07 | Rodando o código no Google Colab |
-| 08 | Salvando os resultados no Google Drive |
-| 09 | Baixando as planilhas em Excel |
+REM Aula 18 - Deixe a IA fazer as tarefas repetitivas por voce
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_18_Deixe_a_IA_fazer_as_tarefas_repetitivas_por_voce\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_18_Deixe_a_IA_fazer_as_tarefas_repetitivas_por_voce\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_18_Deixe_a_IA_fazer_as_tarefas_repetitivas_por_voce\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_18_Deixe_a_IA_fazer_as_tarefas_repetitivas_por_voce\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_18_Deixe_a_IA_fazer_as_tarefas_repetitivas_por_voce\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_18_Deixe_a_IA_fazer_as_tarefas_repetitivas_por_voce\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_04_Power_Query_e_atualizacao_automatica\Aula_18_Deixe_a_IA_fazer_as_tarefas_repetitivas_por_voce\07_Video_Final" 2>nul
+echo   Aula 18 criada
 
-### Módulo 3 · Excel com Copilot
-| Aula | Título |
-|---|---|
-| 10 | Tratando a planilha com o Copilot |
-| 11 | Organizando as três séries em uma base única |
-| 12 | Gráficos com o Copilot |
-| 13 | Copilot no Excel: do pedido em texto à planilha pronta |
+REM Aula 19 - Relatorios profissionais com o Claude
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_19_Relatorios_profissionais_com_o_Claude\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_19_Relatorios_profissionais_com_o_Claude\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_19_Relatorios_profissionais_com_o_Claude\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_19_Relatorios_profissionais_com_o_Claude\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_19_Relatorios_profissionais_com_o_Claude\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_19_Relatorios_profissionais_com_o_Claude\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_19_Relatorios_profissionais_com_o_Claude\07_Video_Final" 2>nul
+echo   Aula 19 criada
 
-### Módulo 4 · Power Query e atualização automática
-| Aula | Título |
-|---|---|
-| 14 | Power Query sem medo: limpe uma planilha bagunçada |
-| 15 | Do arquivo bruto à tabela pronta com IA |
-| 16 | Juntar planilhas e descobrir o que os números escondem |
-| 17 | Junte arquivos de uma pasta e atualize com um clique |
-| 18 | Deixe a IA fazer as tarefas repetitivas por você |
+REM Aula 20 - Documentos pareceres e laudos com IA sem riscos
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_20_Documentos_pareceres_e_laudos_com_IA_sem_riscos\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_20_Documentos_pareceres_e_laudos_com_IA_sem_riscos\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_20_Documentos_pareceres_e_laudos_com_IA_sem_riscos\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_20_Documentos_pareceres_e_laudos_com_IA_sem_riscos\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_20_Documentos_pareceres_e_laudos_com_IA_sem_riscos\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_20_Documentos_pareceres_e_laudos_com_IA_sem_riscos\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_20_Documentos_pareceres_e_laudos_com_IA_sem_riscos\07_Video_Final" 2>nul
+echo   Aula 20 criada
 
-### Módulo 5 · Claude para relatórios e documentos
-| Aula | Título |
-|---|---|
-| 19 | Relatórios profissionais com o Claude |
-| 20 | Documentos, pareceres e laudos com IA, sem riscos |
-| 21 | Um assistente que conhece o seu trabalho: Projetos no Claude |
+REM Aula 21 - Um assistente que conhece o seu trabalho Projetos no Claude
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_21_Um_assistente_que_conhece_o_seu_trabalho_Projetos_no_Claude\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_21_Um_assistente_que_conhece_o_seu_trabalho_Projetos_no_Claude\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_21_Um_assistente_que_conhece_o_seu_trabalho_Projetos_no_Claude\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_21_Um_assistente_que_conhece_o_seu_trabalho_Projetos_no_Claude\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_21_Um_assistente_que_conhece_o_seu_trabalho_Projetos_no_Claude\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_21_Um_assistente_que_conhece_o_seu_trabalho_Projetos_no_Claude\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_05_Claude_para_relatorios_e_documentos\Aula_21_Um_assistente_que_conhece_o_seu_trabalho_Projetos_no_Claude\07_Video_Final" 2>nul
+echo   Aula 21 criada
 
-### Módulo 6 · Conteúdo com IA: slides, áudio e sites
-| Aula | Título |
-|---|---|
-| 22 | Apresentações completas no Gamma |
-| 23 | Podcasts e áudios com o ElevenLabs |
-| 24 | Seu site e portfólio no Lovable |
+REM Aula 22 - Apresentacoes completas no Gamma
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_22_Apresentacoes_completas_no_Gamma\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_22_Apresentacoes_completas_no_Gamma\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_22_Apresentacoes_completas_no_Gamma\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_22_Apresentacoes_completas_no_Gamma\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_22_Apresentacoes_completas_no_Gamma\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_22_Apresentacoes_completas_no_Gamma\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_22_Apresentacoes_completas_no_Gamma\07_Video_Final" 2>nul
+echo   Aula 22 criada
 
-### Módulo 7 · Pesquisa avançada e IA no dia a dia
-| Aula | Título |
-|---|---|
-| 25 | Pesquisar com IA sem cair em informação falsa |
-| 26 | Pesquisa avançada com Perplexity e DeepSeek |
-| 27 | Análise de dados simples no ChatGPT |
-| 28 | Imagens para o trabalho com o Gemini |
-| 29 | Caixa de entrada sob controle com o Gemini |
+REM Aula 23 - Podcasts e audios com o ElevenLabs
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_23_Podcasts_e_audios_com_o_ElevenLabs\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_23_Podcasts_e_audios_com_o_ElevenLabs\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_23_Podcasts_e_audios_com_o_ElevenLabs\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_23_Podcasts_e_audios_com_o_ElevenLabs\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_23_Podcasts_e_audios_com_o_ElevenLabs\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_23_Podcasts_e_audios_com_o_ElevenLabs\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_23_Podcasts_e_audios_com_o_ElevenLabs\07_Video_Final" 2>nul
+echo   Aula 23 criada
 
-### Módulo 8 · Projeto final
-| Aula | Título |
-|---|---|
-| 30 | Projeto final: do e-mail ao portfólio publicado |
+REM Aula 24 - Seu site e portfolio no Lovable
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_24_Seu_site_e_portfolio_no_Lovable\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_24_Seu_site_e_portfolio_no_Lovable\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_24_Seu_site_e_portfolio_no_Lovable\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_24_Seu_site_e_portfolio_no_Lovable\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_24_Seu_site_e_portfolio_no_Lovable\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_24_Seu_site_e_portfolio_no_Lovable\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_06_Conteudo_com_IA_slides_audio_e_sites\Aula_24_Seu_site_e_portfolio_no_Lovable\07_Video_Final" 2>nul
+echo   Aula 24 criada
 
----
+REM Aula 25 - Pesquisar com IA sem cair em informacao falsa
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_25_Pesquisar_com_IA_sem_cair_em_informacao_falsa\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_25_Pesquisar_com_IA_sem_cair_em_informacao_falsa\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_25_Pesquisar_com_IA_sem_cair_em_informacao_falsa\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_25_Pesquisar_com_IA_sem_cair_em_informacao_falsa\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_25_Pesquisar_com_IA_sem_cair_em_informacao_falsa\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_25_Pesquisar_com_IA_sem_cair_em_informacao_falsa\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_25_Pesquisar_com_IA_sem_cair_em_informacao_falsa\07_Video_Final" 2>nul
+echo   Aula 25 criada
 
-## Ferramentas utilizadas
+REM Aula 26 - Pesquisa avancada com Perplexity e DeepSeek
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_26_Pesquisa_avancada_com_Perplexity_e_DeepSeek\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_26_Pesquisa_avancada_com_Perplexity_e_DeepSeek\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_26_Pesquisa_avancada_com_Perplexity_e_DeepSeek\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_26_Pesquisa_avancada_com_Perplexity_e_DeepSeek\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_26_Pesquisa_avancada_com_Perplexity_e_DeepSeek\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_26_Pesquisa_avancada_com_Perplexity_e_DeepSeek\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_26_Pesquisa_avancada_com_Perplexity_e_DeepSeek\07_Video_Final" 2>nul
+echo   Aula 26 criada
 
-| Ferramenta | Uso no curso | Custo para praticar |
-|---|---|---|
-| Google Gemini | Conceitos, prompts, pesquisa, código, imagens e e-mail | Versão sem custo |
-| Google Colab | Rodar o código Python no navegador | Sem custo |
-| Google Drive | Guardar dados e notebooks | Sem custo (15 GB) |
-| Microsoft Excel + Copilot | Tratamento, organização e gráficos | Requer Microsoft 365 com Copilot |
-| Power Query | Limpeza e atualização automática | Incluído no Excel |
-| Claude | Relatórios, documentos e Projetos | Versão sem custo |
-| Gamma | Apresentações | Plano gratuito |
-| ElevenLabs | Áudio e narração | Plano gratuito |
-| Lovable | Site e portfólio | Plano gratuito |
-| Perplexity e DeepSeek | Pesquisa com fontes | Versões sem custo |
-| ChatGPT | Análise de dados simples | Versão sem custo |
+REM Aula 27 - Analise de dados simples no ChatGPT
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_27_Analise_de_dados_simples_no_ChatGPT\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_27_Analise_de_dados_simples_no_ChatGPT\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_27_Analise_de_dados_simples_no_ChatGPT\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_27_Analise_de_dados_simples_no_ChatGPT\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_27_Analise_de_dados_simples_no_ChatGPT\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_27_Analise_de_dados_simples_no_ChatGPT\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_27_Analise_de_dados_simples_no_ChatGPT\07_Video_Final" 2>nul
+echo   Aula 27 criada
 
-Planos, limites e preços mudam com frequência. Confira sempre a página oficial de cada ferramenta.
+REM Aula 28 - Imagens para o trabalho com o Gemini
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_28_Imagens_para_o_trabalho_com_o_Gemini\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_28_Imagens_para_o_trabalho_com_o_Gemini\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_28_Imagens_para_o_trabalho_com_o_Gemini\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_28_Imagens_para_o_trabalho_com_o_Gemini\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_28_Imagens_para_o_trabalho_com_o_Gemini\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_28_Imagens_para_o_trabalho_com_o_Gemini\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_28_Imagens_para_o_trabalho_com_o_Gemini\07_Video_Final" 2>nul
+echo   Aula 28 criada
 
----
+REM Aula 29 - Caixa de entrada sob controle com o Gemini
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_29_Caixa_de_entrada_sob_controle_com_o_Gemini\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_29_Caixa_de_entrada_sob_controle_com_o_Gemini\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_29_Caixa_de_entrada_sob_controle_com_o_Gemini\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_29_Caixa_de_entrada_sob_controle_com_o_Gemini\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_29_Caixa_de_entrada_sob_controle_com_o_Gemini\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_29_Caixa_de_entrada_sob_controle_com_o_Gemini\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_07_Pesquisa_avancada_e_IA_no_dia_a_dia\Aula_29_Caixa_de_entrada_sob_controle_com_o_Gemini\07_Video_Final" 2>nul
+echo   Aula 29 criada
 
-## Exemplo: baixando as três séries no Google Colab
+REM Aula 30 - Projeto final do e mail ao portfolio publicado
+mkdir "%RAIZ%\Modulo_08_Projeto_final\Aula_30_Projeto_final_do_e_mail_ao_portfolio_publicado\01_Roteiro" 2>nul
+mkdir "%RAIZ%\Modulo_08_Projeto_final\Aula_30_Projeto_final_do_e_mail_ao_portfolio_publicado\02_Material_de_Apoio" 2>nul
+mkdir "%RAIZ%\Modulo_08_Projeto_final\Aula_30_Projeto_final_do_e_mail_ao_portfolio_publicado\03_Abertura_OBS" 2>nul
+mkdir "%RAIZ%\Modulo_08_Projeto_final\Aula_30_Projeto_final_do_e_mail_ao_portfolio_publicado\04_Arquivos_da_Aula" 2>nul
+mkdir "%RAIZ%\Modulo_08_Projeto_final\Aula_30_Projeto_final_do_e_mail_ao_portfolio_publicado\05_Gravacao_Bruta" 2>nul
+mkdir "%RAIZ%\Modulo_08_Projeto_final\Aula_30_Projeto_final_do_e_mail_ao_portfolio_publicado\06_Edicao" 2>nul
+mkdir "%RAIZ%\Modulo_08_Projeto_final\Aula_30_Projeto_final_do_e_mail_ao_portfolio_publicado\07_Video_Final" 2>nul
+echo   Aula 30 criada
 
-```python
-import pandas as pd
-import requests
-
-SERIES = {"inadimplencia_pf": 21084, "juros_pf": 20716, "ipca": 433}
-INICIO = "01/01/2019"                              # a API aceita até 10 anos por consulta
-FIM = pd.Timestamp.today().strftime("%d/%m/%Y")
-
-def baixar(codigo):
-    url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
-           f"?formato=json&dataInicial={INICIO}&dataFinal={FIM}")
-    df = pd.DataFrame(requests.get(url, timeout=60).json())
-    df["data"] = pd.to_datetime(df["data"], format="%d/%m/%Y")
-    df["valor"] = pd.to_numeric(df["valor"])
-    return df
-
-bases = {nome: baixar(cod) for nome, cod in SERIES.items()}
-```
-
-O passo a passo completo, com salvamento no Drive e exportação para Excel, está nos materiais das Aulas 06 a 09.
-
----
-
-## Estrutura do repositório
-
-```
-IA_Para_Quem_Esta_Comecando/
-├── README.md
-├── materiais/          # Materiais de apoio em PDF (uma aula por arquivo) e e-book
-├── notebooks/          # Notebooks do Google Colab (Aulas 06 a 09)
-├── dados/              # Arquivos de exemplo (CSV e XLSX)
-├── power-query/        # Códigos M das Aulas 14 a 18
-└── prompts/            # Banco de prompts do curso
-```
-
----
-
-## Como usar os materiais
-
-1. **Antes da aula:** leia os conceitos e os cuidados de cada seção do material de apoio.
-2. **Durante a aula:** copie os prompts e troque o que está entre colchetes pelo seu caso.
-3. **Depois da aula:** faça o "Mão na massa" e confira números e fontes antes de usar no trabalho.
-
----
-
-## Regras de ouro
-
-- **Proteja dados:** não cole dados pessoais ou sigilosos (CPF, salário, saúde, contratos) em ferramentas de IA. A LGPD vale para a IA.
-- **Use a conta certa:** dado da empresa só na conta corporativa.
-- **Confira:** números, nomes e fontes. A IA pode errar com confiança.
-- **Declare o uso de IA:** quem assina responde pelo resultado.
-
----
-
-## Autor
-
-**Prof. George Lucas Máximo Ferreira**
-Economista, cientista de dados e professor. Mestre em Teoria Econômica (UEM), doutorando em Teoria Econômica (UEM) e MBA em Data Science e Analytics (USP/Esalq).
-
-- GitHub: [@glmaximo](https://github.com/glmaximo)
-- Currículo Lattes: [lattes.cnpq.br/7384837321788311](http://lattes.cnpq.br/7384837321788311)
-
----
-
-## Licença e uso
-
-© Prof. George Lucas Máximo Ferreira. Todos os direitos reservados.
-Os materiais podem ser usados para estudo pessoal. Reprodução, redistribuição ou uso comercial dependem de autorização do autor.
-
-Os dados do Banco Central são públicos e distribuídos sob a licença Open Data Commons Open Database License (ODbL).
+mkdir "%RAIZ%\00_Tema_OBS" 2>nul
+mkdir "%RAIZ%\00_Ebook" 2>nul
+echo.
+echo Pronto! 30 aulas criadas em 8 modulos.
+explorer "%RAIZ%"
+pause
