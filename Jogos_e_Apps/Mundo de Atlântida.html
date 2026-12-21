@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071927;color:#eee;font:12px Arial,sans-serif;overflow:hidden}canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:absolute;left:24px;top:24px;pointer-events:none;text-shadow:0 2px 8px #001421}
+h1{font:normal clamp(26px,4vw,46px) Georgia;letter-spacing:7px;margin:6px 0;color:#fff6dc}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#ffdf9c}
+.subtitle{font-size:10px;letter-spacing:2px;color:#e5f7f8}
+.glass{background:#061b2bdd;border:1px solid #b4d8e43b;backdrop-filter:blur(14px);border-radius:15px;box-shadow:0 7px 25px #00122222}
+#stats{position:absolute;right:22px;top:22px;padding:17px 19px;width:216px;color:#9bc0cc;font-size:10px;line-height:2.4;letter-spacing:1px}
+#stats b{float:right;color:#ffdf9f;font-weight:500}
+.live{display:inline-block;width:6px;height:6px;background:#6fffd6;border-radius:50%;margin-right:7px;box-shadow:0 0 9px #4fffd2}
+#details{position:absolute;left:22px;bottom:102px;padding:17px 20px;max-width:285px;pointer-events:none}
+#details h2{font:normal 22px Georgia;color:#f4d798;margin:5px 0 8px}
+#details p{margin:0;color:#bed4df;font-size:12px;line-height:1.6}
+#bar{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:7px;max-width:96vw;overflow:auto;scrollbar-width:thin}
+button{font:12px Arial;color:#d9e9ef;border:1px solid transparent;border-radius:9px;background:transparent;padding:12px 14px;cursor:pointer;white-space:nowrap}
+button:hover,button.active{border-color:#c8b8876b;background:#e4c57a20;color:#ffe3a1}
+#side{position:absolute;right:22px;bottom:102px;display:grid;padding:5px}
+#side button{font-size:19px;padding:10px 13px}
+#hint{position:absolute;top:117px;left:25px;font-size:10px;letter-spacing:.6px;color:#fff;opacity:.8;text-shadow:0 1px 5px #003345;pointer-events:none}
+#fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:35px;background:#082334}
+@media(max-width:700px){#stats,#hint{display:none}header{left:15px;top:17px}#details{left:12px;bottom:91px;max-width:230px;padding:13px}#details h2{font-size:18px}#details p{font-size:11px}#side{right:12px;bottom:91px}#bar{bottom:12px}button{padding:11px 10px;font-size:11px}}
+</style>
+</head>
+<body>
+<canvas id="city"></canvas>
+<header><div class="eyebrow">ERA ATLANTE • 11.626</div><h1>ATLÂNTIDA</h1><div class="subtitle">POSEIDÔNIA &nbsp; / &nbsp; CAPITAL INTERESTELAR</div></header>
+<div id="hint">Arraste para explorar • Role para aproximar</div>
+<section class="glass" id="stats">
+<span class="live"></span>REDE PLANETÁRIA
+<div>NAVES EM TRÂNSITO <b id="traffic">18</b></div>
+<div>PORTAIS ATIVOS <b>08</b></div>
+<div>PLATAFORMAS <b>04</b></div>
+<div>TELETRANSPORTES <b id="tele">0</b></div>
+<div>ALTITUDE <b id="alt">0 m</b></div>
+</section>
+<section class="glass" id="details"><div class="eyebrow" id="sector">DISTRITO 01</div><h2 id="name">Poseidônia</h2><p id="description">Uma metrópole oceânica interligada por canais, rotas aéreas e portais de transporte instantâneo.</p></section>
+<div class="glass" id="side"><button onclick="zoom(.78)">+</button><button onclick="zoom(1.28)">−</button><button id="orbit" onclick="orbit=!orbit;this.classList.toggle('active',orbit)">↻</button></div>
+<nav class="glass" id="bar">
+<button class="active" onclick="view(0,this)">Panorama</button>
+<button onclick="view(1,this)">Espaçoporto</button>
+<button onclick="view(2,this)">Teletransporte</button>
+<button onclick="view(3,this)">Centro imperial</button>
+<button onclick="view(4,this)">Seguir nave</button>
+<button onclick="view(5,this)">Vista orbital</button>
+<button id="day" onclick="night=!night;this.textContent=night?'☀ Dia':'☾ Noite'">☾ Noite</button>
+<button id="pause" onclick="paused=!paused;this.textContent=paused?'▶ Iniciar':'Ⅱ Pausar'">Ⅱ Pausar</button>
+</nav>
+<div id="fallback">Ative a aceleração gráfica WebGL no navegador para explorar a cidade tridimensional.</div>
+<script>
+const C=document.getElementById('city'),gl=C.getContext('webgl',{antialias:true,alpha:false});
+if(!gl){document.getElementById('fallback').style.display='grid';throw Error('WebGL indisponível')}
+const PI=Math.PI,T=PI*2,co=Math.cos,si=Math.sin;
+let seed=2096;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+let W,H,night=false,paused=false,orbit=false,mode=0,time=0,previous=0,teleports=0;
+function resize(){let d=Math.min(devicePixelRatio||1,1.6);W=C.width=Math.floor(innerWidth*d);H=C.height=Math.floor(innerHeight*d);gl.viewport(0,0,W,H)}
+resize();onresize=resize;
+const vs=`
+attribute vec3 aPos,aCol;
+attribute float aLight;
+uniform vec3 eye,rightV,upV,forwardV;
+uniform float aspect,focal,clock;
+varying vec3 col;
+varying float depth,light;
+varying vec3 world;
+void main(){
+vec3 p=aPos;
+if(aLight < -1.5){p.y+=.13*sin(p.x*.36+clock)+.1*cos(p.z*.41+clock*.7);}
+vec3 v=p-eye;
+float z=dot(v,forwardV);
+gl_Position=vec4(dot(v,rightV)*focal/aspect,dot(v,upV)*focal,1.0002*z-.40004,z);
+col=aCol;depth=z;light=aLight;world=p;
+}`;
+const fs=`
+precision highp float;
+varying vec3 col,world;
+varying float depth,light;
+uniform float dark,clock;
+void main(){
+vec3 c=col;
+if(light < -1.5){
+float wave=sin(world.x*.67+clock+sin(world.z*.53))+sin(world.z*.74-clock*.7);
+c+=vec3(.025,.059,.062)*wave;
+c+=vec3(.05,.14,.12)*smoothstep(1.55,1.98,wave);
+}
+if(light>0.5){c*=1.05+dark*.55;}
+else{c=mix(c,c*vec3(.16,.24,.34),dark);}
+vec3 fog=mix(vec3(.72,.835,.84),vec3(.035,.095,.155),dark);
+float f=smoothstep(130.,600.,depth)*.76;
+gl_FragColor=vec4(mix(c,fog,f),1.);
+}`;
+function shader(type,source){let sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+let program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);gl.useProgram(program);
+let uni={};for(let s of ['eye','rightV','upV','forwardV','aspect','focal','clock','dark'])uni[s]=gl.getUniformLocation(program,s);
+let loc=['aPos','aCol','aLight'].map(k=>gl.getAttribLocation(program,k));
+let triangles=[],lines=[],dynamic=false;
+const cache={};
+function color(c){if(Array.isArray(c))return c;return cache[c]||(cache[c]=[parseInt(c.slice(1,3),16)/255,parseInt(c.slice(3,5),16)/255,parseInt(c.slice(5,7),16)/255])}
+function vertex(arr,p,c,l){arr.push(p[0],p[1],p[2],c[0],c[1],c[2],l)}
+function edge(a,b,c='#405d60',l=0){let k=color(c);vertex(lines,a,k,l);vertex(lines,b,k,l)}
+function poly(p,c,l=0,outline=false){
+ let k=color(c);
+ if(l===0){
+ let a=p[0],b=p[1],d=p[2],u=b.map((x,i)=>x-a[i]),v=d.map((x,i)=>x-a[i]);
+ let nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0];
+ let m=Math.hypot(nx,ny,nz)||1;
+ let s=.69+.27*Math.abs((nx*.55+ny*.83-nz*.35)/m)+.08*Math.abs(ny/m);
+ k=k.map(x=>x*s)
+ }
+ for(let i=1;i<p.length-1;i++){vertex(triangles,p[0],k,l);vertex(triangles,p[i],k,l);vertex(triangles,p[i+1],k,l)}
+ if(outline)for(let i=0;i<p.length;i++)edge(p[i],p[(i+1)%p.length],typeof outline==='string'?outline:'#48676b')
+}
+function P(x,z,r,a,y){return [x+r*co(a),y,z+r*si(a)]}
+function cyl(x,z,y,r,rt,h,c,n=12,l=0,o=false){
+ let top=[];
+ for(let i=0;i<n;i++){
+ let a=T*i/n,b=T*(i+1)/n;
+ let p=P(x,z,r,a,y),q=P(x,z,r,b,y),s=P(x,z,rt,b,y+h),u=P(x,z,rt,a,y+h);
+ poly([p,q,s,u],c,l,o);top.push(u)
+ }
+ if(rt>.001)poly(top,c,l,o)
+}
+function box(x,z,y,w,d,h,a,c,l=0,o=false){
+ let p=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[x+u*w/2*co(a)-v*d/2*si(a),y,z+u*w/2*si(a)+v*d/2*co(a)]);
+ let q=p.map(v=>[v[0],y+h,v[2]]);
+ for(let i=0;i<4;i++)poly([p[i],p[(i+1)%4],q[(i+1)%4],q[i]],c,l,o);
+ poly(q,c,l,o)
+}
+function ring(x,z,r1,r2,y,h,c,n=64,l=0,o=false){
+ for(let i=0;i<n;i++){
+ let a=T*i/n,b=T*(i+1)/n;
+ let p=P(x,z,r1,a,y+h),q=P(x,z,r1,b,y+h),s=P(x,z,r2,b,y+h),u=P(x,z,r2,a,y+h);
+ poly([p,q,s,u],c,l);
+ poly([u,s,P(x,z,r2,b,y),P(x,z,r2,a,y)],c,l);
+ poly([q,p,P(x,z,r1,a,y),P(x,z,r1,b,y)],c,l);
+ if(o){edge(p,q,o);edge(s,u,o)}
+ }
+}
+function dome(x,z,y,r,h,c){
+ for(let j=0;j<6;j++){
+ let a=j*PI/12,b=(j+1)*PI/12;
+ for(let i=0;i<16;i++){
+ let u=i*T/16,v=(i+1)*T/16;
+ let p=P(x,z,r*co(a),u,y+h*si(a)),q=P(x,z,r*co(a),v,y+h*si(a)),s=P(x,z,r*co(b),v,y+h*si(b)),t=P(x,z,r*co(b),u,y+h*si(b));
+ poly([p,q,s,t],c);if(i%2===0)edge(p,t,'#d9b36b')
+ }
+ }
+}
+function beam(a,b,r,c,l=0){
+ let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz)||1;
+ dx/=len;dy/=len;dz/=len;
+ let u=Math.hypot(dx,dz),v=u>0.001?[-dz/u,0,dx/u]:[1,0,0];
+ let w=[dy*v[2]-dz*v[1],dz*v[0]-dx*v[2],dx*v[1]-dy*v[0]];
+ function pt(p,t){return p.map((x,i)=>x+r*(v[i]*co(t)+w[i]*si(t)))}
+ for(let i=0;i<6;i++){let a1=i*T/6,a2=(i+1)*T/6;poly([pt(a,a1),pt(a,a2),pt(b,a2),pt(b,a1)],c,l)}
+}
+const gold='#d8ad62',ivory='#f0e6cd',glass='#438b9b',cyan='#59f5f1',ink='#385761',green='#398369';
+// Oceano tridimensional
+for(let x=-650;x<650;x+=12)for(let z=-650;z<650;z+=12)poly([[x,0,z],[x+12,0,z],[x+12,0,z+12],[x,0,z+12]],'#168a98',-2);
+// Ilhas e cadeias de montanhas
+for(let i=0;i<78;i++){
+ let a=rand()*T,r=335+rand()*195,h=15+rand()*80;
+ let x=r*co(a),z=r*si(a);
+ cyl(x,z,-3,35+rand()*38,4,h,'#547e75',9);
+ if(h>76)cyl(x,z,h-8,9,1,13,'#a2b7ad',8)
+}
+cyl(-180,-280,-2,112,19,105,'#527c76',24);
+cyl(-180,-280,103,19,15,4,'#52645f',24);
+ring(-180,-280,6,15,107,.6,'#b28865',24);
+// Anneaux urbains
+cyl(0,0,-2,31,31,5,ivory,96);
+for(let [a,b,c] of [[37,61,'#d6d7c2'],[70,96,'#bfcdb1'],[107,137,'#d7d0b8'],[139,143,'#b7a486']]){
+ ring(0,0,a,b,-2,5,c,120,0,ink);
+ ring(0,0,a,a+.5,3,.55,gold,120);
+ ring(0,0,b-.5,b,3,.55,gold,120);
+}
+for(let r of [31,61,96,137,143])ring(0,0,r-.3,r,1,.35,'#86e6df',100,1);
+// Arquivo da Humanidade
+cyl(0,0,3,27,26,2,ivory,64,0,ink);
+ring(0,0,12,23,5,12,'#b7874d',64,0,'#644c36');
+for(let i=0;i<48;i++){
+ let a=i*T/48,x=23*co(a),z=23*si(a);
+ cyl(x,z,5,.59,.49,12,ivory,7);
+ cyl(x,z,5,.84,.84,.55,gold,7);
+ cyl(x,z,16,.82,.82,1,gold,7);
+}
+for(let y of [6,10,15,17])ring(0,0,12,23.8,y,.34,gold,80);
+ring(0,0,13,24,17.4,.8,ivory,80,0,ink);
+ring(0,0,15,21,18.2,.4,'#86ada6',80);
+cyl(0,0,5,10,10,2,'#337d8d',36);
+dome(0,0,7,10,14,'#72c1ca');
+cyl(0,0,21,1.05,.1,13,gold,8);
+cyl(0,0,34,.45,0,3,cyan,6,1);
+function building(x,z,a,h,w,d){
+ let c=[ivory,'#d6e3da','#eed6b8','#f0e8d8'][Math.floor(rand()*4)];
+ box(x,z,3,w+.75,d+.75,.7,a,'#b3b7aa',0,ink);
+ box(x,z,3.7,w,d,h,a,c,0,ink);
+ for(let y=5;y<3+h;y+=2.8){
+ box(x,z,y,w+.09,d+.09,.92,a,glass,0,'#345b62');
+ for(let s of [-1,1]){
+ for(let j=-1;j<=1;j++){
+ let u=s*w*.505,v=j*d*.27;
+ let X=x+u*co(a)-v*si(a),Z=z+u*si(a)+v*co(a);
+ box(X,Z,y,.12,.15,.96,a,gold);
+ }
+ }
+ }
+ box(x,z,3.7+h,w+.55,d+.55,.45,a,ivory,0,ink);
+ box(x,z,4.15+h,w*.82,d*.82,.32,a,gold);
+ if(rand()>.55)dome(x,z,4.47+h,Math.min(w,d)*.35,2.5,'#62a7a8');
+ else box(x,z,4.47+h,w*.7,d*.64,1.4,a,c,0,ink)
+}
+function tree(x,z,s){
+ cyl(x,z,3,.19*s,.14*s,1.5*s,'#805f45',5);
+ cyl(x,z,4*s+3-s*2,1.3*s,.25*s,2.7*s,rand()>.5?'#377e5b':'#559461',6)
+}
+for(let [r,n] of [[44,24],[55,31],[77,36],[90,43],[114,49],[129,58]]){
+ for(let i=0;i<n;i++){
+ let a=T*(i+.4)/n;
+ if(Math.abs(si(4*a))<.24)continue;
+ if(r>106&&Math.abs(si(a))<.27&&co(a)>0)continue;
+ let x=r*co(a),z=r*si(a);
+ building(x,z,a,4+rand()*14,5+rand()*2.5,5+rand()*2.5);
+ tree((r+4.2)*co(a),(r+4.2)*si(a),.75+rand()*.55)
+ }
+}
+function tower(x,z,h,r){
+ cyl(x,z,3,r*1.5,r*1.22,2.5,ivory,16,0,ink);
+ cyl(x,z,5.5,r,r*.57,h*.73,'#4f9eb0',16,0,'#345961');
+ for(let i=0;i<8;i++){
+ let a=T*i/8;
+ beam(P(x,z,r,a,5.5),P(x,z,r*.61,a,5.5+h*.73),.32,ivory)
+ }
+ for(let j=1;j<8;j++){
+ let rr=r*(1-.43*j/8);
+ cyl(x,z,5.5+h*.73*j/8,rr+.17,rr+.17,.36,gold,16)
+ }
+ let y=5.5+h*.73;
+ cyl(x,z,y,r*.65,r*1.55,h*.18,ivory,16,0,ink);
+ cyl(x,z,y+h*.18,r*1.6,r*1.55,1.3,gold,16);
+ dome(x,z,y+h*.18+1.3,r*1.4,3.1,'#397f9f');
+ cyl(x,z,y+h*.18+4,.29,0,8,gold,6);
+ cyl(x,z,y+h*.18+11,.28,.1,1.1,cyan,6,1)
+}
+for(let i=0;i<8;i++){let a=T*i/8+PI/8;tower(83*co(a),83*si(a),39+rand()*20,4.2)}
+for(let i=0;i<12;i++){let a=T*i/12+.19;if(i!==0&&i!==11)tower(121*co(a),121*si(a),27+rand()*33,3.8)}
+// Pontes, passarelas e linha magnética
+for(let i=0;i<8;i++){
+ let a=i*T/8;
+ for(let [r,l] of [[34,9],[65.5,12],[101.5,14]]){
+ box(r*co(a),r*si(a),3.8,l,5.1,1.1,a,ivory,0,ink);
+ for(let s of [-1,1]){
+ box(r*co(a)-s*2.35*si(a),r*si(a)+s*2.35*co(a),4.9,l,.17,.48,a,gold);
+ }
+ }
+ for(let r of [38,58,73,93,110,134])cyl(r*co(a),r*si(a),3,.95,.72,2,gold,6);
+}
+ring(0,0,98.9,101.1,10,.78,ivory,128,0,ink);
+ring(0,0,99.1,99.4,10.8,.1,cyan,128,1);
+for(let i=0;i<45;i++){let a=T*i/45;cyl(100*co(a),100*si(a),-1,.64,.43,11,'#c4bdab',6)}
+// Espaçoporto Aether
+const pads=[[163,-20],[194,-20],[163,20],[194,20]];
+box(170,0,1,82,64,3,0,'#96aab0',0,ink);
+box(151,0,4,30,8,.5,0,ivory,0,ink);
+for(let [x,z] of pads){
+ cyl(x,z,4,14,13.5,1.6,'#d8d6c8',32,0,ink);
+ cyl(x,z,5.6,12.5,12.5,.3,'#345464',32);
+ ring(x,z,10.4,10.85,5.91,.1,'#70f5dd',40,1);
+ ring(x,z,7.7,7.95,5.91,.1,ivory,40);
+ box(x,z,5.92,7,.36,.1,0,gold,1);
+ box(x,z,5.92,.36,7,.1,0,gold,1);
+ for(let i=0;i<12;i++){
+ let a=i*T/12;cyl(x+12*co(a),z+12*si(a),5.7,.22,.22,.65,i%2?'#ffc36c':cyan,5,1)
+ }
+}
+box(176,0,4,53,8,3,0,'#dce4d9',0,ink);
+box(176,0,7,51,7,2.1,0,glass,0,ink);
+box(176,0,9.1,54,8,.45,0,gold,0,ink);
+cyl(147,0,4,4.5,2.4,23,ivory,12,0,ink);
+cyl(147,0,27,3,6,4,glass,12,0,ink);
+cyl(147,0,31,6.2,6.2,.7,gold,12);
+dome(147,0,31.7,4,3,'#4da4ab');
+cyl(147,0,34,.2,.1,7,'#e4d4af',5);
+cyl(147,0,41,.38,.38,.6,'#ff8d57',6,1);
+for(let j=0;j<12;j++)for(let s of [-1,1])cyl(213+j*5,s*7,-1,.24,.24,2.2,'#72f5ff',6,1);
+// Anéis de teletransporte
+const portals=[];
+function portalPoint(p,a,r,offset=0){
+ let [x,z,dir]=p;
+ return [x+r*co(a)*co(dir)-offset*si(dir),9.2+r*si(a),z+r*co(a)*si(dir)+offset*co(dir)]
+}
+for(let i=0;i<8;i++){
+ let a=i*T/8,r=50,x=r*co(a),z=r*si(a),p=[x,z,a+PI/2];portals.push(p);
+ cyl(x,z,3,6.1,5.8,.8,ivory,32,0,ink);
+ ring(x,z,4.8,5.15,3.81,.15,'#58e6f0',36,1);
+ for(let j=0;j<40;j++){
+ let u=T*j/40,v=T*(j+1)/40;
+ for(let s of [-.38,.38]){
+ poly([portalPoint(p,u,4.5,s),portalPoint(p,v,4.5,s),portalPoint(p,v,5.22,s),portalPoint(p,u,5.22,s)],j%5===0?ivory:gold,0,ink)
+ }
+ poly([portalPoint(p,u,5.22,-.38),portalPoint(p,v,5.22,-.38),portalPoint(p,v,5.22,.38),portalPoint(p,u,5.22,.38)],'#ba8d43');
+ poly([portalPoint(p,u,4.5,-.38),portalPoint(p,v,4.5,-.38),portalPoint(p,v,4.5,.38),portalPoint(p,u,4.5,.38)],cyan,1);
+ if(j%5===0)beam(portalPoint(p,u,4.55,.42),portalPoint(p,u,5.15,.42),.1,cyan,1)
+ }
+ for(let s of [-1,1]){
+ let X=x+s*3.8*co(p[2]),Z=z+s*3.8*si(p[2]);
+ cyl(X,Z,3.8,.68,.35,3.6,gold,8,0,ink)
+ }
+}
+function upload(arr,usage){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),usage);return {b,n:arr.length/7}}
+let staticT=upload(triangles,gl.STATIC_DRAW),staticL=upload(lines,gl.STATIC_DRAW);
+triangles=[];lines=[];
+let dynT=upload([],gl.DYNAMIC_DRAW),dynL=upload([],gl.DYNAMIC_DRAW);
+function update(g,a){gl.bindBuffer(gl.ARRAY_BUFFER,g.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW);g.n=a.length/7}
+function draw(g,type){
+ gl.bindBuffer(gl.ARRAY_BUFFER,g.b);
+ for(let i=0;i<3;i++){gl.enableVertexAttribArray(loc[i]);gl.vertexAttribPointer(loc[i],i===2?1:3,gl.FLOAT,false,28,i*12)}
+ gl.drawArrays(type,0,g.n)
+}
+// Naves com fuselagem, asas, cockpit e motores
+function ship(x,y,z,a,s,variant=0){
+ function p(u,v,w){return [x+s*(u*co(a)-w*si(a)),y+s*v,z+s*(u*si(a)+w*co(a))]}
+ let nose=p(6,0,0),tail=p(-4,.1,0),top=p(.2,1.45,0),bottom=p(0,-.9,0);
+ let hull=variant?'#e3dbbc':'#d5e6e9';
+ for(let k of [-1,1]){
+ let side=p(-1,0,k*1.7),tip=p(-3,-.15,k*5.2),back=p(-4,0,k*1.2);
+ poly([nose,top,side],hull,0,ink);
+ poly([nose,side,bottom],gold,0,ink);
+ poly([top,tail,back,side],hull,0,ink);
+ poly([side,back,tail,bottom],hull,0,ink);
+ poly([p(2,0,k*.9),tip,back],variant?'#ba9455':'#7699aa',0,ink);
+ poly([p(1.8,.05,k*1),p(-2.9,-.08,k*4.8),p(-1.8,.12,k*2.1)],ivory,0,ink);
+ poly([p(-3,.3,k*.8),p(-4,2.35,k*1.4),p(-1,.4,k*1)],gold,0,ink);
+ beam(p(-3,.2,k*1.1),p(-4.8,.2,k*1.1),.39*s,'#244c5d');
+ beam(p(-4.8,.2,k*1.1),p(-5.7-.48*si(time*9),.2,k*1.1),.24*s,cyan,1);
+ beam(p(-3,-.1,k*5.2),p(-2.6,-.1,k*4.9),.1*s,k>0?'#ff9860':cyan,1);
+ }
+ poly([p(3.9,.57,0),p(.4,1.65,0),p(.1,.85,1.05)],'#226b85',0,cyan);
+ poly([p(3.9,.57,0),p(.4,1.65,0),p(.1,.85,-1.05)],'#226b85',0,cyan)
+}
+function flight(i){
+ let cycle=(time*.038+i*.25)%1;
+ let [x,z]=pads[i],u,h,a;
+ if(cycle<.33){let q=cycle/.33;u=155*(1-q);h=65*(1-q)**2;a=PI}
+ else if(cycle<.55){u=0;h=0;a=PI+PI*(cycle-.33)/.22}
+ else if(cycle<.85){let q=(cycle-.55)/.3;u=160*q*q;h=75*q;a=0}
+ else{let q=(cycle-.85)/.15;u=160+18*si(q*PI);h=75-10*q;a=q*PI}
+ return [x+u,7.6+h,z+si(cycle*T)*Math.min(u*.08,12),a]
+}
+function citizen(x,z,y,a,t,c){
+ let p=(u,v,w)=>[x+u*co(a)-w*si(a),y+v,z+u*si(a)+w*co(a)];
+ let swing=.32*si(t*8);
+ beam(p(0,.7,0),p(0,1.35,0),.22,c);
+ cyl(x,z,y+1.37,.17,.16,.32,'#c98e62',7);
+ for(let k of [-1,1]){
+ beam(p(0,.76,k*.11),p(swing*k,.05,k*.12),.085,'#344a53');
+ beam(p(0,1.26,k*.22),p(-swing*k,.78,k*.28),.065,c)
+ }
+}
+function animate(){
+ triangles=[];lines=[];
+ for(let i=0;i<14;i++){
+ let a=time*(.04+i*.002)*(i%2?1:-1)+i*2.41,r=65+(i%5)*26;
+ ship(r*co(a),30+i*2.15+si(time*.45+i)*2,r*si(a),a+(i%2?PI/2:-PI/2),.58+(i%3)*.17,i%2)
+ }
+ for(let i=0;i<4;i++){
+ let p=flight(i);ship(...p,1.12,1);
+ let [x,z]=pads[i];
+ let phase=(time*.038+i*.25)%1;
+ for(let j=0;j<4;j++){
+ let a=time*1.4+j*PI/2;
+ cyl(x+10.4*co(a),z+10.4*si(a),6.06,.28,.28,.2,phase>.33&&phase<.55?'#ffbb66':cyan,6,1)
+ }
+ }
+ for(let i=0;i<18;i++){
+ let a=time*.08+i*2.3,r=[34,65,103,150][i%4];
+ ship(r*co(a),1.05,r*si(a),a+PI/2,.36,1)
+ }
+ for(let i=0;i<7;i++){
+ let a=time*.13-i*.031;
+ box(100*co(a),100*si(a),11,1.8,3.1,1.5,a,'#e5e5d3',0,ink);
+ box(100*co(a),100*si(a),11.55,1.85,3.14,.55,a,cyan,1)
+ }
+ portals.forEach((p,i)=>{
+ let [x,z,d]=p;
+ for(let j=0;j<3;j++){
+ let r=3.65+.45*si(time*2+j*2);
+ for(let k=0;k<18;k++){
+ let a=T*k/18+time*.7+j*.3;
+ edge(portalPoint(p,a,r,.1),portalPoint(p,a+.21,r,.1),j===0?'#a4ffff':'#3dd4fa',1)
+ }
+ }
+ for(let j=0;j<25;j++){
+ let a=j*2.399+time*(.65+.03*(j%5)),r=4.3*((j/25+time*.16)%1);
+ let v=portalPoint(p,a,r,.22*si(time*3+j));
+ beam(v,[v[0],v[1]+.17,v[2]],.048,j%3?cyan:'#fff4b4',1)
+ }
+ for(let j=0;j<3;j++){
+ let q=(time*.12+j/3+i*.1)%1;
+ let offset=q<.5?8*(1-q*2):-8*(q-.5)*2;
+ let X=x-offset*si(d),Z=z+offset*co(d);
+ if(Math.abs(offset)>.28)citizen(X,Z,3.85,d-PI/2,time+j,['#f3c86d','#e7ebe6','#40bdca'][j]);
+ if(Math.abs(q-.5)<.032){
+ for(let k=0;k<10;k++){
+ let a=k*T/10,r=.2+Math.abs(q-.5)*37;
+ let v=[x+r*co(a),4.3+k*.15,z+r*si(a)];
+ beam(v,[v[0],v[1]+.38,v[2]],.07,'#e0ffff',1)
+ }
+ }
+ }
+ });
+ teleports=Math.floor(time*.12*24);
+ update(dynT,triangles);update(dynL,lines)
+}
+let angle=.82,pitch=.47,distance=320,tx=23,tz=0,ty=10;
+let target=[angle,pitch,distance,tx,tz,ty];
+const views=[
+ [.82,.47,320,23,0,10],
+ [.68,.35,104,176,0,12],
+ [.38,.17,36,50,0,7],
+ [.73,.31,89,0,0,12],
+ [1,.3,48,0,0,0],
+ [.12,1.43,365,28,0,0]
+];
+const names=['Poseidônia','Espaçoporto Aether','Anel de transposição','Arquivo da Humanidade','Rota de aproximação','Geometria da capital'];
+const descriptions=['Uma metrópole oceânica interligada por canais, rotas aéreas e portais de transporte instantâneo.','Quatro plataformas recebem naves interplanetárias. Acompanhe a aproximação, o pouso e a decolagem.','Os oito portais conectam os distritos da capital. Observe os cidadãos e a reação do campo energético.','O coração de Atlântida preserva onze milênios de conhecimento científico e cultural.','Câmera de acompanhamento da nave Aether 01 em sua rota até o espaçoporto.','Os anéis concêntricos organizam as residências, os centros científicos e a mobilidade urbana.'];
+function view(i,b){
+ mode=i;target=views[i].slice();orbit=false;
+ document.getElementById('orbit').classList.remove('active');
+ document.getElementById('name').textContent=names[i];
+ document.getElementById('description').textContent=descriptions[i];
+ document.getElementById('sector').textContent='DISTRITO 0'+(i+1);
+ document.querySelectorAll('#bar button').forEach((x,j)=>{if(j<6)x.classList.toggle('active',x===b)})
+}
+function zoom(k){target[2]=Math.max(12,Math.min(620,target[2]*k))}
+let touch=new Map(),pinch=0;
+C.onpointerdown=e=>{C.setPointerCapture(e.pointerId);touch.set(e.pointerId,[e.clientX,e.clientY]);orbit=false;document.getElementById('orbit').classList.remove('active')};
+C.onpointermove=e=>{
+ if(!touch.has(e.pointerId))return;
+ let p=touch.get(e.pointerId);touch.set(e.pointerId,[e.clientX,e.clientY]);
+ if(touch.size===2){let [a,b]=[...touch.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&d>0)zoom(pinch/d);pinch=d;return}
+ target[0]-=(e.clientX-p[0])*.006;
+ target[1]=Math.max(.055,Math.min(1.54,target[1]+(e.clientY-p[1])*.005))
+};
+C.onpointerup=C.onpointercancel=e=>{touch.delete(e.pointerId);pinch=0};
+C.onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))};
+gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+function frame(ms){
+ requestAnimationFrame(frame);
+ let dt=Math.min(.05,(ms-previous)*.001);previous=ms;
+ if(!paused)time+=dt;
+ if(orbit)target[0]+=dt*.12;
+ if(mode===4){
+ let p=flight(0);target[3]=p[0];target[4]=p[2];target[5]=p[1]
+ }
+ let k=1-Math.exp(-dt*5.8);
+ angle+=(target[0]-angle)*k;pitch+=(target[1]-pitch)*k;distance+=(target[2]-distance)*k;
+ tx+=(target[3]-tx)*k;tz+=(target[4]-tz)*k;ty+=(target[5]-ty)*k;
+ let ca=co(angle),sa=si(angle),cp=co(pitch),sp=si(pitch);
+ let eye=[tx+distance*sa*cp,ty+distance*sp,tz+distance*ca*cp];
+ gl.uniform3fv(uni.eye,eye);
+ gl.uniform3fv(uni.rightV,[ca,0,-sa]);
+ gl.uniform3fv(uni.upV,[-sa*sp,cp,-ca*sp]);
+ gl.uniform3fv(uni.forwardV,[-sa*cp,-sp,-ca*cp]);
+ gl.uniform1f(uni.aspect,W/H);
+ gl.uniform1f(uni.focal,Math.min(1.75,1.75*W/H));
+ gl.uniform1f(uni.clock,time);
+ gl.uniform1f(uni.dark,night?1:0);
+ if(night)gl.clearColor(.018,.055,.105,1);else gl.clearColor(.62,.81,.88,1);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ animate();
+ gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
+ draw(staticT,gl.TRIANGLES);draw(dynT,gl.TRIANGLES);
+ gl.disable(gl.POLYGON_OFFSET_FILL);
+ draw(staticL,gl.LINES);draw(dynL,gl.LINES);
+ document.getElementById('alt').textContent=Math.round(eye[1]*10).toLocaleString('pt-BR')+' m';
+ document.getElementById('tele').textContent=teleports.toLocaleString('pt-BR');
+ document.getElementById('traffic').textContent=14+[0,1,2,3].filter(i=>{let q=(time*.038+i*.25)%1;return q<.33||q>.55}).length
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
